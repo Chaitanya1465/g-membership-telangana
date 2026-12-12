@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.azure/.preview-temp/
+.env
+*.log
+coverage/
+.azurite/
+*.tsbuildinfo
+services/api/local.settings.json

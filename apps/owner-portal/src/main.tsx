@@ -1,0 +1,6 @@
+import React, { useEffect, useState } from "react"; import ReactDOM from "react-dom/client"; import "./styles.css"; import { getOwnerDashboard } from "./api/client";
+function App(){
+ const [ownerGym,setOwnerGym]=useState<any>(null);
+ useEffect(()=>{ const ownerId=(import.meta.env.VITE_FITPASS_OWNER_ID as string|undefined)||""; if(ownerId) void getOwnerDashboard(ownerId).then(setOwnerGym).catch(()=>setOwnerGym(null));},[]);
+ return <main><aside><b>FitPass</b><nav><a className="active">Overview</a><a>Gym profile</a><a>Check-ins</a><a>Payouts</a></nav></aside><section><header><div><p>Gym owner portal</p><h1>{ownerGym?.name||"No gym registered"}</h1></div><button>Scan QR</button></header><div className="stats"><article><span>Visits today</span><strong>{ownerGym?.visitsToday??0}</strong></article><article><span>This month</span><strong>{ownerGym?.visitsMonth??0}</strong></article><article><span>Gym status</span><strong>{ownerGym?.status||"pending"}</strong></article></div><div className="panel"><h2>Recent check-ins</h2>{ownerGym?<div className="row"><span>Live visit records</span><span>API</span><span>—</span></div>:<p>Register a gym to begin.</p>}</div></section></main>}
+ReactDOM.createRoot(document.getElementById("root")!).render(<React.StrictMode><App/></React.StrictMode>);

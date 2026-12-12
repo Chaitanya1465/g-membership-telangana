@@ -1,0 +1,22 @@
+{
+  "name": "@fitpass/api",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/src/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "func start"
+  },
+  "dependencies": {
+    "@azure/functions": "^4.6.0",
+    "@fitpass/shared": "*",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.11.10",
+    "azure-functions-core-tools": "^4.0.5907",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

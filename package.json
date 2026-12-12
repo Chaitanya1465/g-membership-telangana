@@ -1,0 +1,24 @@
+{
+  "name": "fitpass-telangana",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build -w @fitpass/shared && npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "start:api": "npm run start -w @fitpass/api",
+    "start:customer": "npm run dev -w @fitpass/customer-pwa",
+    "start:owner": "npm run dev -w @fitpass/owner-portal",
+    "start:admin": "npm run dev -w @fitpass/admin-dashboard",
+    "start:storage": "azurite --silent --location ./.azurite",
+    "start": "npm run start:api"
+  },
+  "devDependencies": {
+    "azurite": "^3.33.0",
+    "typescript": "^5.7.2"
+  }
+}
